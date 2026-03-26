@@ -31,49 +31,68 @@
             btnRegistro = new Button();
             btnBusqueda = new Button();
             btnAsistencia = new Button();
+            label1 = new Label();
             SuspendLayout();
             // 
             // btnRegistro
             // 
-            btnRegistro.Location = new Point(64, 341);
+            btnRegistro.BackColor = Color.FromArgb(247, 209, 62);
+            btnRegistro.Font = new Font("Candara", 12F);
+            btnRegistro.Location = new Point(17, 66);
             btnRegistro.Name = "btnRegistro";
-            btnRegistro.Size = new Size(94, 29);
+            btnRegistro.Size = new Size(104, 35);
             btnRegistro.TabIndex = 0;
             btnRegistro.Text = "Registro";
-            btnRegistro.UseVisualStyleBackColor = true;
+            btnRegistro.UseVisualStyleBackColor = false;
             btnRegistro.Click += btnRegistro_Click;
             // 
             // btnBusqueda
             // 
-            btnBusqueda.Location = new Point(332, 341);
+            btnBusqueda.BackColor = Color.FromArgb(154, 214, 73);
+            btnBusqueda.Font = new Font("Candara", 12F);
+            btnBusqueda.Location = new Point(158, 66);
             btnBusqueda.Name = "btnBusqueda";
-            btnBusqueda.Size = new Size(94, 29);
+            btnBusqueda.Size = new Size(104, 35);
             btnBusqueda.TabIndex = 1;
             btnBusqueda.Text = "Busqueda";
-            btnBusqueda.UseVisualStyleBackColor = true;
+            btnBusqueda.UseVisualStyleBackColor = false;
             btnBusqueda.Click += btnBusqueda_Click;
             // 
             // btnAsistencia
             // 
-            btnAsistencia.Location = new Point(574, 343);
+            btnAsistencia.BackColor = Color.FromArgb(67, 173, 224);
+            btnAsistencia.Font = new Font("Candara", 12F);
+            btnAsistencia.Location = new Point(292, 66);
             btnAsistencia.Name = "btnAsistencia";
-            btnAsistencia.Size = new Size(94, 29);
+            btnAsistencia.Size = new Size(104, 35);
             btnAsistencia.TabIndex = 2;
             btnAsistencia.Text = "Asistencia";
-            btnAsistencia.UseVisualStyleBackColor = true;
+            btnAsistencia.UseVisualStyleBackColor = false;
             btnAsistencia.Click += btnAsistencia_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Cascadia Code", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(112, 9);
+            label1.Name = "label1";
+            label1.Size = new Size(208, 30);
+            label1.TabIndex = 3;
+            label1.Text = "Menu de Alumnos";
             // 
             // frmAlumnos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(441, 126);
+            Controls.Add(label1);
             Controls.Add(btnAsistencia);
             Controls.Add(btnBusqueda);
             Controls.Add(btnRegistro);
             Name = "frmAlumnos";
             Text = "Alumnos";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -81,5 +100,6 @@
         private Button btnRegistro;
         private Button btnBusqueda;
         private Button btnAsistencia;
+        private Label label1;
     }
 }

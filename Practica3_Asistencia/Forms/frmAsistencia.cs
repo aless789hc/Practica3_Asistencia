@@ -24,7 +24,7 @@ namespace Practica3_Asistencia.Forms
 
             //select A.idAlumno AS idAlumno, A.alum_Matricula,CONCAT(A.alum_Nombre, ' ', A.alum_Apellido_Pat, ' ', alum_Apellido_Mat), asi.estado,asi.fecha
             // from Asistencia asi join Alumno A ON A.idAlumno = asi.idAlumno;
-            DataSet ds = datos.ejecutar("Select A.idAlumno AS idAlumno,A.alum_Matricula,CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo,asi.estado From Asistencia asi join Alumno A ON A.idAlumno=asi.idAlumno");
+            DataSet ds = datos.ejecutar("Select A.idAlumno AS idAlumno,A.alum_Matricula as Matricula,CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo,asi.estado as Estado From Asistencia asi join Alumno A ON A.idAlumno=asi.idAlumno");
 
             DataSet date = datos.ejecutar("Select fecha from Asistencia");
             if (ds != null)
@@ -35,6 +35,7 @@ namespace Practica3_Asistencia.Forms
                 dtpFecha.Value = DateTime.Today;
                 dtpFecha.ValueChanged += dtpFecha_ValueChanged;
                 cargarFecha();
+                colorear();
 
             }
 
@@ -66,6 +67,7 @@ namespace Practica3_Asistencia.Forms
                         estado = "Falta";
                         dgvAsistencia.Rows[e.RowIndex].Cells[3].Value = "Falta";
                     }
+                    colorear();
                     bool resultado = datos.ejecutarComando($"UPDATE Asistencia SET estado='{estado}' WHERE idAlumno={id} AND fecha='{fecha}'");
                     ok = resultado;
                     if (ok)
@@ -93,6 +95,7 @@ namespace Practica3_Asistencia.Forms
             cargarFecha();
             ckbTodos.Checked = false;
             contador();
+            colorear();
 
         }
         private void cargarFecha()
@@ -129,7 +132,7 @@ namespace Practica3_Asistencia.Forms
 
                     }
                     // cargo la tabla sin importar si ya habia registros o no, porque si ya habia registros, solo se insertaron los nuevos alumnos, pero los antiguos siguen ahi, entonces cargo la tabla con todos los alumnos y su estado de asistencia
-                    DataSet ds = datos.ejecutar("Select A.idAlumno AS idAlumno, A.alum_Matricula, CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo, asi.estado From Asistencia asi join Alumno A ON A.idAlumno = asi.idAlumno " +
+                    DataSet ds = datos.ejecutar("Select A.idAlumno AS idAlumno, A.alum_Matricula as Matricula, CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo, asi.estado as Estado From Asistencia asi join Alumno A ON A.idAlumno = asi.idAlumno " +
                         $"Where asi.fecha='{fecha}'");
 
                     if (ds != null)
@@ -158,10 +161,10 @@ namespace Practica3_Asistencia.Forms
         private void contador()
         {
             int asistencia = 0;
-            
+
             for (int i = 0; i < dgvAsistencia.RowCount; i++)
             {
-               string estado = dgvAsistencia.Rows[i].Cells["estado"].Value?.ToString();
+                string estado = dgvAsistencia.Rows[i].Cells["estado"].Value?.ToString();
                 //El operador `?.` se llama **null condicional**. Significa:
                 //"Si Value es null, no hagas nada y devuelve null"
                 //"Si Value NO es null, continúa con lo que sigue"
@@ -173,16 +176,17 @@ namespace Practica3_Asistencia.Forms
 
             }
 
-            stsContAsis.Text = asistencia.ToString();
+            stsContAsis.Text = asistencia.ToString() + "/" + dgvAsistencia.RowCount;
         }
         private void Buscar()
         {
             fecha = dtpFecha.Value.ToString("yyyy-MM-dd");
-            DataSet ds = datos.ejecutar($"Select A.idAlumno, A.alum_Matricula,CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo, asi.estado From Asistencia asi join Alumno A ON A.idAlumno = asi.idAlumno Where fecha='{fecha}' And (CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) like '%{txtBuscar.Text.Trim()}%' OR A.alum_Matricula like '%{txtBuscar.Text.Trim()}%' OR asi.estado like '%{txtBuscar.Text.Trim()}%')");
+            DataSet ds = datos.ejecutar($"Select A.idAlumno, A.alum_Matricula as Matricula,CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo, asi.estado as Estado From Asistencia asi join Alumno A ON A.idAlumno = asi.idAlumno Where fecha='{fecha}' And (CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) like '%{txtBuscar.Text.Trim()}%' OR A.alum_Matricula like '%{txtBuscar.Text.Trim()}%' OR asi.estado like '%{txtBuscar.Text.Trim()}%')");
             if (ds != null)
             {
                 dgvAsistencia.DataSource = ds.Tables[0];
             }
+            colorear();
 
         }
         private void txtBuscar_TextChanged(object sender, EventArgs e)
@@ -199,6 +203,7 @@ namespace Practica3_Asistencia.Forms
                 for (int i = 0; i < dgvAsistencia.RowCount; i++)
                 {
                     dgvAsistencia.Rows[i].Cells[3].Value = "Presente";
+                    dgvAsistencia.Rows[i].Cells[3].Style.BackColor = Color.FromArgb(189, 236, 182);
                 }
             }
             else
@@ -206,6 +211,7 @@ namespace Practica3_Asistencia.Forms
                 for (int i = 0; i < dgvAsistencia.RowCount; i++)
                 {
                     dgvAsistencia.Rows[i].Cells[3].Value = "Falta";
+                    dgvAsistencia.Rows[i].Cells[3].Style.BackColor = Color.FromArgb(255, 153, 135);
                 }
 
 
@@ -236,6 +242,41 @@ namespace Practica3_Asistencia.Forms
 
             contador();
 
+        }
+
+        private void historialToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int idAlumno = Convert.ToInt32(dgvAsistencia.CurrentRow.Cells["idAlumno"].Value);
+            string matricula = dgvAsistencia.CurrentRow.Cells["Matricula"].Value.ToString();
+            frmHistorial historial = new frmHistorial(idAlumno, matricula);
+            historial.ShowDialog();
+
+        }
+        private void colorear()
+        {
+            for (int i = 0; i < dgvAsistencia.RowCount; i++)
+            {
+                string estado = dgvAsistencia.Rows[i].Cells["estado"].Value?.ToString();
+                if (estado == "Presente")
+                {
+                    dgvAsistencia.Rows[i].Cells[3].Style.BackColor = Color.FromArgb(189, 236, 182);
+                }
+                else
+                {
+                    dgvAsistencia.Rows[i].Cells[3].Style.BackColor = Color.FromArgb(255, 153, 135);
+                }
+            }
+
+        }
+
+        private void menuToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void salirToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

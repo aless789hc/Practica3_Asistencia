@@ -22,11 +22,12 @@ namespace Practica3_Asistencia.Forms
         private void frmBuscar_Load(object sender, EventArgs e)
         {
             //load cuando se ejecuta cuando se abre el form y ya no se vuelve a ejecutar
-            DataSet ds = datos.ejecutar("Select idAlumno,alum_Matricula,alum_Nombre,alum_Apellido_Pat,alum_Apellido_Mat,alum_Correo,alum_Promedio From Alumno");
+            DataSet ds = datos.ejecutar("Select idAlumno,alum_Matricula as Matricula,alum_Nombre as Nombre,alum_Apellido_Pat as Apellido_Paterno,alum_Apellido_Mat as Apellido_Materno,alum_Correo as Correo,alum_Promedio as Promedio From Alumno");
             if (ds != null)
             {
                 dgvAlumnos.DataSource = ds.Tables[0];
             }
+
         }
 
         private void frmBuscar_Activated(object sender, EventArgs e)
@@ -124,7 +125,7 @@ namespace Practica3_Asistencia.Forms
         {
             try
             {
-                DataSet ds = datos.ejecutar($"Select idAlumno,alum_Matricula,alum_Nombre,alum_Apellido_Pat,alum_Apellido_Mat,alum_Correo,alum_Promedio From Alumno Where alum_Nombre like '%{txtBuscar.Text}%' OR alum_Matricula like '%{txtBuscar.Text}%' OR alum_Apellido_Pat like '%{txtBuscar.Text}%' OR alum_Apellido_Mat like '%{txtBuscar.Text}%' OR alum_Correo like '%{txtBuscar.Text}%' OR CAST(idAlumno AS CHAR) like '%{txtBuscar.Text}%' OR CAST(alum_Promedio AS CHAR) like '%{txtBuscar.Text}%'");
+                DataSet ds = datos.ejecutar($"Select idAlumno,alum_Matricula as Matricula,alum_Nombre as Nombre,alum_Apellido_Pat as Apellido_Paterno,alum_Apellido_Mat as Apellido_Materno,alum_Correo as Correo,alum_Promedio as Promedio From Alumno Where alum_Nombre like '%{txtBuscar.Text}%' OR alum_Matricula like '%{txtBuscar.Text}%' OR alum_Apellido_Pat like '%{txtBuscar.Text}%' OR alum_Apellido_Mat like '%{txtBuscar.Text}%' OR alum_Correo like '%{txtBuscar.Text}%' OR CAST(idAlumno AS CHAR) like '%{txtBuscar.Text}%' OR CAST(alum_Promedio AS CHAR) like '%{txtBuscar.Text}%'");
                 if (ds != null)
                 {
                     dgvAlumnos.DataSource = ds.Tables[0];
@@ -143,8 +144,13 @@ namespace Practica3_Asistencia.Forms
 
         private void menuToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+
             this.Close();
+        }
+
+        private void salirToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

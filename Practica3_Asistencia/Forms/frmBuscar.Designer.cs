@@ -34,6 +34,7 @@
             txtBuscar = new TextBox();
             menuStrip1 = new MenuStrip();
             archivoToolStripMenuItem = new ToolStripMenuItem();
+            menuToolStripMenuItem = new ToolStripMenuItem();
             salirToolStripMenuItem = new ToolStripMenuItem();
             alumnoToolStripMenuItem = new ToolStripMenuItem();
             registrarToolStripMenuItem = new ToolStripMenuItem();
@@ -42,7 +43,6 @@
             cmsDatos = new ContextMenuStrip(components);
             eliminarToolStripMenuItem = new ToolStripMenuItem();
             ofdExcel = new OpenFileDialog();
-            menuToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -75,15 +75,16 @@
             // label1
             // 
             label1.AutoSize = true;
+            label1.Font = new Font("Cascadia Code", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.Location = new Point(470, 46);
             label1.Name = "label1";
-            label1.Size = new Size(64, 20);
+            label1.Size = new Size(84, 27);
             label1.TabIndex = 2;
             label1.Text = "BUSCAR";
             // 
             // txtBuscar
             // 
-            txtBuscar.Location = new Point(209, 82);
+            txtBuscar.Location = new Point(263, 82);
             txtBuscar.Name = "txtBuscar";
             txtBuscar.Size = new Size(509, 27);
             txtBuscar.TabIndex = 0;
@@ -91,53 +92,66 @@
             // 
             // menuStrip1
             // 
+            menuStrip1.BackColor = Color.FromArgb(168, 211, 135);
             menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { archivoToolStripMenuItem, alumnoToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(987, 28);
+            menuStrip1.Size = new Size(987, 32);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
             // archivoToolStripMenuItem
             // 
             archivoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuToolStripMenuItem, salirToolStripMenuItem });
+            archivoToolStripMenuItem.Font = new Font("Candara", 12F);
             archivoToolStripMenuItem.Name = "archivoToolStripMenuItem";
-            archivoToolStripMenuItem.Size = new Size(73, 24);
+            archivoToolStripMenuItem.Size = new Size(88, 28);
             archivoToolStripMenuItem.Text = "Archivo";
+            // 
+            // menuToolStripMenuItem
+            // 
+            menuToolStripMenuItem.Name = "menuToolStripMenuItem";
+            menuToolStripMenuItem.Size = new Size(224, 28);
+            menuToolStripMenuItem.Text = "Menu";
+            menuToolStripMenuItem.Click += menuToolStripMenuItem_Click;
             // 
             // salirToolStripMenuItem
             // 
             salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(224, 26);
+            salirToolStripMenuItem.Size = new Size(224, 28);
             salirToolStripMenuItem.Text = "Salir";
+            salirToolStripMenuItem.Click += salirToolStripMenuItem_Click;
             // 
             // alumnoToolStripMenuItem
             // 
             alumnoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { registrarToolStripMenuItem, importarToolStripMenuItem });
+            alumnoToolStripMenuItem.Font = new Font("Candara", 12F);
             alumnoToolStripMenuItem.Name = "alumnoToolStripMenuItem";
-            alumnoToolStripMenuItem.Size = new Size(75, 24);
+            alumnoToolStripMenuItem.Size = new Size(90, 28);
             alumnoToolStripMenuItem.Text = "Alumno";
             // 
             // registrarToolStripMenuItem
             // 
             registrarToolStripMenuItem.Name = "registrarToolStripMenuItem";
-            registrarToolStripMenuItem.Size = new Size(151, 26);
+            registrarToolStripMenuItem.Size = new Size(170, 28);
             registrarToolStripMenuItem.Text = "Registrar";
             registrarToolStripMenuItem.Click += registrarToolStripMenuItem_Click;
             // 
             // importarToolStripMenuItem
             // 
             importarToolStripMenuItem.Name = "importarToolStripMenuItem";
-            importarToolStripMenuItem.Size = new Size(151, 26);
+            importarToolStripMenuItem.Size = new Size(170, 28);
             importarToolStripMenuItem.Text = "Importar";
             importarToolStripMenuItem.Click += importarToolStripMenuItem_Click;
             // 
             // dgvAlumnos
             // 
+            dgvAlumnos.BackgroundColor = Color.White;
             dgvAlumnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAlumnos.ContextMenuStrip = cmsDatos;
             dgvAlumnos.Dock = DockStyle.Fill;
+            dgvAlumnos.GridColor = Color.FromArgb(160, 218, 165);
             dgvAlumnos.Location = new Point(0, 0);
             dgvAlumnos.Name = "dgvAlumnos";
             dgvAlumnos.RowHeadersWidth = 51;
@@ -163,22 +177,16 @@
             // 
             ofdExcel.FileName = "openFileDialog1";
             // 
-            // menuToolStripMenuItem
-            // 
-            menuToolStripMenuItem.Name = "menuToolStripMenuItem";
-            menuToolStripMenuItem.Size = new Size(224, 26);
-            menuToolStripMenuItem.Text = "Menu";
-            menuToolStripMenuItem.Click += menuToolStripMenuItem_Click;
-            // 
             // frmBuscar
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(232, 245, 233);
             ClientSize = new Size(987, 533);
             Controls.Add(splitContainer1);
             MainMenuStrip = menuStrip1;
             Name = "frmBuscar";
-            Text = "frmBuscar";
+            Text = "Buscar";
             Activated += frmBuscar_Activated;
             Load += frmBuscar_Load;
             splitContainer1.Panel1.ResumeLayout(false);
