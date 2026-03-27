@@ -22,7 +22,7 @@ namespace Practica3_Asistencia.Forms
         private void frmBuscar_Load(object sender, EventArgs e)
         {
             //load cuando se ejecuta cuando se abre el form y ya no se vuelve a ejecutar
-            DataSet ds = datos.ejecutar("Select idAlumno,alum_Matricula as Matricula,alum_Nombre as Nombre,alum_Apellido_Pat as Apellido_Paterno,alum_Apellido_Mat as Apellido_Materno,alum_Correo as Correo,alum_Promedio as Promedio From Alumno");
+            DataSet ds = datos.ejecutar("Select idAlumno,alum_Matricula AS Matricula,alum_Nombre AS Nombre,alum_Apellido_Pat AS Apellido_Paterno,alum_Apellido_Mat AS Apellido_Materno,alum_Correo AS Correo,alum_Promedio AS Promedio From Alumno");
             if (ds != null)
             {
                 dgvAlumnos.DataSource = ds.Tables[0];

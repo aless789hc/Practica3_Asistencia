@@ -166,6 +166,7 @@
             txtBuscar.Size = new Size(407, 31);
             txtBuscar.TabIndex = 3;
             txtBuscar.TextChanged += txtBuscar_TextChanged;
+            txtBuscar.KeyDown += txtBuscar_KeyDown;
             // 
             // dtpFecha
             // 
@@ -180,6 +181,7 @@
             // 
             // dgvAsistencia
             // 
+            dgvAsistencia.AllowUserToAddRows = false;
             dgvAsistencia.BackgroundColor = Color.FromArgb(249, 249, 249);
             dgvAsistencia.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAsistencia.ContextMenuStrip = cmsHistorial;
@@ -192,6 +194,7 @@
             dgvAsistencia.TabIndex = 0;
             dgvAsistencia.CellContentDoubleClick += dgvAsistencia_CellContentDoubleClick;
             dgvAsistencia.CellDoubleClick += dgvAsistencia_CellDoubleClick;
+            dgvAsistencia.KeyDown += dgvAsistencia_KeyDown;
             // 
             // cmsHistorial
             // 

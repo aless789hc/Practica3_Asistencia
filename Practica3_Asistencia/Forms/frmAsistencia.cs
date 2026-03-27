@@ -1,6 +1,5 @@
 ﻿using Practica3_Asistencia.Clases;
 using System.Data;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Practica3_Asistencia.Forms
 {
@@ -11,6 +10,7 @@ namespace Practica3_Asistencia.Forms
         int id = 0;
         bool ok = true;
         string fecha = "";
+        int cont;
         public frmAsistencia()
         {
             InitializeComponent();
@@ -27,6 +27,7 @@ namespace Practica3_Asistencia.Forms
             DataSet ds = datos.ejecutar("Select A.idAlumno AS idAlumno,A.alum_Matricula as Matricula,CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo,asi.estado as Estado From Asistencia asi join Alumno A ON A.idAlumno=asi.idAlumno");
 
             DataSet date = datos.ejecutar("Select fecha from Asistencia");
+            
             if (ds != null)
             {
                 dgvAsistencia.DataSource = ds.Tables[0];
@@ -34,10 +35,14 @@ namespace Practica3_Asistencia.Forms
                 dtpFecha.ValueChanged -= dtpFecha_ValueChanged; // Evitar doble disparo
                 dtpFecha.Value = DateTime.Today;
                 dtpFecha.ValueChanged += dtpFecha_ValueChanged;
+               
                 cargarFecha();
                 colorear();
+                
+
 
             }
+            
 
         }
 
@@ -102,6 +107,7 @@ namespace Practica3_Asistencia.Forms
         {
             try
             {
+                
                 string fecha = dtpFecha.Value.ToString("yyyy-MM-dd");// concierte la fecha al formato de MYSQL
                 DateTime fechaSeleccionada = dtpFecha.Value.Date; // fecha de tipo de dato DataTime
 
@@ -134,13 +140,14 @@ namespace Practica3_Asistencia.Forms
                     // cargo la tabla sin importar si ya habia registros o no, porque si ya habia registros, solo se insertaron los nuevos alumnos, pero los antiguos siguen ahi, entonces cargo la tabla con todos los alumnos y su estado de asistencia
                     DataSet ds = datos.ejecutar("Select A.idAlumno AS idAlumno, A.alum_Matricula as Matricula, CONCAT(A.alum_Nombre,' ',A.alum_Apellido_Pat,' ',A.alum_Apellido_Mat) As Nombre_Completo, asi.estado as Estado From Asistencia asi join Alumno A ON A.idAlumno = asi.idAlumno " +
                         $"Where asi.fecha='{fecha}'");
-
+                    cont = dgvAsistencia.RowCount;
                     if (ds != null)
                     {
                         dgvAsistencia.DataSource = ds.Tables[0];
                         dgvAsistencia.Columns["idAlumno"].Visible = false;
                     }
                     contador();
+                    txtBuscar.Clear();
 
                 }
                 else
@@ -175,8 +182,9 @@ namespace Practica3_Asistencia.Forms
                 }
 
             }
-
-            stsContAsis.Text = asistencia.ToString() + "/" + dgvAsistencia.RowCount;
+            DataSet con = datos.ejecutar("Select count(*) as TOT from Alumno");
+            cont = Convert.ToInt32(con.Tables[0].Rows[0]["TOT"]);
+            stsContAsis.Text = asistencia.ToString() + "/" + cont;
         }
         private void Buscar()
         {
@@ -187,6 +195,7 @@ namespace Practica3_Asistencia.Forms
                 dgvAsistencia.DataSource = ds.Tables[0];
             }
             colorear();
+            contador();
 
         }
         private void txtBuscar_TextChanged(object sender, EventArgs e)
@@ -237,7 +246,6 @@ namespace Practica3_Asistencia.Forms
             // utilizo case porque asi es mas rapido, si lo hago con for se tardaria mas ya que estria actualizando alumn o por alumno y serian muchas consultas
             // el case es como un if/else , pero para sql, entonces le digo que cuando el idAlumno sea igual a cierto valor, entonces el estado es igual a cierto valor
             // y asi para cada alumno, y luego le digo que solo actualice los alumnos que estan en la lista de ids y con la fecha seleccionada
-
             // como ya uso el CASE no es necesario usar hilos , porque el update se hace en una sola consulta, entonces no se tarda tanto, y no es necesario mostrar un mensaje de carga, ya que el proceso es rapido
 
             contador();
@@ -277,6 +285,62 @@ namespace Practica3_Asistencia.Forms
         private void salirToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void dgvAsistencia_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            if (dgvAsistencia.CurrentRow == null) return;
+            fecha = dtpFecha.Value.ToString("yyyy-MM-dd");
+            id = Convert.ToInt32(dgvAsistencia.CurrentRow.Cells["idAlumno"].Value);
+            var estado = dgvAsistencia.CurrentRow.Cells[3].Value.ToString();
+            if (estado == "Falta")
+            {
+                estado = "Presente";
+                dgvAsistencia.CurrentRow.Cells[3].Value = "Presente";
+
+            }
+            else
+            {
+                estado = "Falta";
+                dgvAsistencia.CurrentRow.Cells[3].Value = "Falta";
+            }
+            colorear();
+            contador();
+            bool resultado = datos.ejecutarComando($"UPDATE Asistencia SET estado='{estado}' WHERE idAlumno={id} AND fecha='{fecha}'");
+            ok = resultado;
+        }
+
+        private void txtBuscar_KeyDown(object sender, KeyEventArgs e)
+        {
+            string matricula = txtBuscar.Text.Trim();
+            if (e.KeyCode != Keys.Enter) return;
+            fecha = dtpFecha.Value.ToString("yyyy-MM-dd");
+            for (int i = 0; i < dgvAsistencia.RowCount; i++)
+            {
+                if (dgvAsistencia.CurrentRow.Cells["Matricula"].Value?.ToString() == matricula)
+                {
+                    id = Convert.ToInt32(dgvAsistencia.CurrentRow.Cells["idAlumno"].Value);
+                    var estado = dgvAsistencia.CurrentRow.Cells[3].Value.ToString();
+                    if (estado == "Falta")
+                    {
+                        estado = "Presente";
+                        dgvAsistencia.CurrentRow.Cells[3].Value = "Presente";
+
+                    }
+                    else
+                    {
+                        estado = "Falta";
+                        dgvAsistencia.CurrentRow.Cells[3].Value = "Falta";
+                    }
+                    colorear();
+                    contador();
+                    bool resultado = datos.ejecutarComando($"UPDATE Asistencia SET estado='{estado}' WHERE idAlumno={id} AND fecha='{fecha}'");
+                    break;
+                }
+                
+            }
+            txtBuscar.Clear();
         }
     }
 }
